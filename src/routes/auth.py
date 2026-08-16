@@ -14,10 +14,14 @@ async def auth():
     resp={'msg': 'Auth'}
     return JSONResponse(resp)
 
-@router.post('/criar', responde_model=List[usuario.SchemasUsuario])
+@router.post('/criar')
 async def cadastro(user: usuario.CriarUsuario ,db: Session=Depends(conectar)):
     RepoUsuario.criar(db, user)
     return {'msg':'User criado com sucesso'}
+
+@router.get('/list', response_model=List[usuario.SchemasUsuario])
+async def lista(db: Session=Depends(conectar)):
+    return JSONResponse(RepoUsuario.listar(db))
 
 @router.put('/act/{id}')
 async def act(id: int, user: usuario.SchemasUsuario, db: Session=Depends(conectar)):

@@ -23,7 +23,7 @@ class RepoUsuario:
         db.commit()
 
     @staticmethod
-    def actualizar(db: Session, id: int, user: usuario.ActUsuario):
+    def actualizar(db: Session, id: int, user: usuario.SchemasUsuario):
         u=db.query(Usuario).filter(Usuario.id==id).first()
         u.nome=user.nome
         u.email=user.email

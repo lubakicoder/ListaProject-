@@ -1,4 +1,4 @@
-from db import SessionLocal
+from .db import SessionLocal
 
 
 def conectar():
