@@ -1,8 +1,9 @@
-from sqlachemy import create_engine, Column, String, Integer, Boolean, Float, Foreignkey
-from sqlachemy.orm import declarative_base
+from sqlalchemy import create_engine, Column, String, Integer, Boolean, Float, ForeignKey
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 
-db=create_engine('sqlite:///database/banco.db')
+db=create_engine('sqlite:///banco.db')
+SessionLocal=sessionmaker(autocommit=False, autoflush=False, bind=db)
 Base=declarative_base()
 
 class Usuario(Base):
@@ -10,7 +11,7 @@ class Usuario(Base):
     id=Column('id', Integer, primary_key=True, autoincrement=True)
     nome=Column('nome', String)
     email=Column('email', String, nullable=False)
-    email=Column('email', String)
+    senha=Column('senha', String)
     ativo=Column('ativo', Boolean)
     admin=Column('admin', Boolean, default=False)
 
@@ -26,7 +27,7 @@ class Pedido(Base):
 
     id=Column('id', Integer, primary_key=True, autoincrement=True)
     status=Column('status', String, default='PENDENTE')
-    usuario=Column('usuario', Foreignkey('usuarios.id'))
+    usuario=Column('usuario', ForeignKey('usuarios.id'))
     preco=Column('preco', Float)
     #items=
 
@@ -44,7 +45,7 @@ class ItemPedido(Base):
     sabor=Column('sabor', String)
     tamanho=Column('tamanho', String)
     preco=Column('preco', Float)
-    pedido=Column('pedido', Foreignkey('pedidos.id'))
+    pedido=Column('pedido', ForeignKey('pedidos.id'))
 
     def __init__(self, quantidade, sabor, tamanho, preco, pedido):
         self.quantidade=quantidade
