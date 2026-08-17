@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class SchemasUsuario(BaseModel):
@@ -6,9 +6,9 @@ class SchemasUsuario(BaseModel):
     email: str
 
 class CriarUsuario(SchemasUsuario):
-    nome: str
+    nome: str=Field(..., min_length=6)
     email: str
-    senha: str
+    senha: str=Field(..., min_length=6)
 
 class Usuario(SchemasUsuario):
     id: int

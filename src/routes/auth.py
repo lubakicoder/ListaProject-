@@ -14,7 +14,7 @@ async def auth():
     resp={'msg': 'Auth'}
     return JSONResponse(resp)
 
-@router.post('/criar')
+@router.post('/criar', response_model=usuario.SchemasUsuario)
 async def cadastro(user: usuario.CriarUsuario ,db: Session=Depends(conectar)):
     RepoUsuario.criar(db, user)
     return {'msg':'User criado com sucesso'}
