@@ -2,6 +2,7 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from src.repo.usuario import RepoUsuario
 from src.schemas import usuario
+from src.models.db import Usuario
 
 
 def ServiceUsuarioCadastro(db: Session, u: usuario.CriarUsuario):
@@ -14,10 +15,12 @@ def ServiceUsuarioLogin(db: Session, u: usuario.CriarUsuario):
     if not RepoUsuario.usuario_email(db, u.email):
         raise HTTPException(status_code=404, detail='Usuario não encontrado')
     else:
-        return True
+        if u.email == Usuario.email and u.senha == Usuario.senha:
+            return True
+    return False
 
 def ServiceUsuarioLista(db: Session):
-    if len(RepoUsuario.listar(db))<=0:
+    if len(RepoUsuario.listar(db))==0:
         return []
     else:
         return RepoUsuario.listar(db)

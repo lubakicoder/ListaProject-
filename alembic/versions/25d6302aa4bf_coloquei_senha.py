@@ -1,8 +1,8 @@
-"""migracao feita
+"""coloquei senha
 
-Revision ID: a63facf15ce6
+Revision ID: 25d6302aa4bf
 Revises: 
-Create Date: 2026-08-16 20:03:38.957385
+Create Date: 2026-08-21 03:59:43.255200
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = 'a63facf15ce6'
+revision: str = '25d6302aa4bf'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -24,7 +24,8 @@ def upgrade() -> None:
     op.create_table('usuarios',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
     sa.Column('nome', sa.String(), nullable=True),
-    sa.Column('email', sa.String(), nullable=True),
+    sa.Column('email', sa.String(), nullable=False),
+    sa.Column('senha', sa.String(), nullable=True),
     sa.Column('ativo', sa.Boolean(), nullable=True),
     sa.Column('admin', sa.Boolean(), nullable=True),
     sa.PrimaryKeyConstraint('id')

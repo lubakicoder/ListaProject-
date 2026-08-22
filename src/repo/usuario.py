@@ -13,9 +13,10 @@ class RepoUsuario:
             db.add(u)
             db.commit()
             db.refresh(u)
-        db.add(user)
-        db.commit()
-        db.refresh(user)
+        else:
+            db.add(user)
+            db.commit()
+            db.refresh(user)
 
     @staticmethod
     def listar(db: Session):
